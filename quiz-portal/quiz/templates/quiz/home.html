@@ -1,0 +1,27 @@
+{% extends "quiz/base.html" %}
+{% block title %}Available Quizzes{% endblock %}
+{% block content %}
+<h2 class="mb-4">Available Quizzes</h2>
+<div class="row row-cols-1 row-cols-md-2 g-4">
+    {% for quiz in quizzes %}
+    <div class="col">
+        <div class="card h-100 p-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ quiz.title }}</h5>
+                <p class="card-text text-muted">{{ quiz.description }}</p>
+                <p class="small text-secondary">
+                    {{ quiz.question_count }} questions &middot; {{ quiz.time_limit_minutes }} min
+                </p>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'start_quiz' quiz.id %}" class="btn btn-dark">Start Quiz</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline-dark">Login to Start</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">No quizzes available yet. Check back soon!</p>
+    {% endfor %}
+</div>
+{% endblock %}

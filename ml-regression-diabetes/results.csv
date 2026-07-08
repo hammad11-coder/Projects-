@@ -1,0 +1,5 @@
+Model,MAE,RMSE,R2 (test),R2 (5-fold CV mean)
+Random Forest,43.07,52.98,0.47,0.411
+Lasso Regression,42.81,53.71,0.456,0.451
+Ridge Regression,42.81,53.78,0.454,0.451
+Linear Regression,42.79,53.85,0.453,0.449

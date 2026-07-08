@@ -1,0 +1,25 @@
+{% extends "quiz/base.html" %}
+{% block title %}Quiz Result{% endblock %}
+{% block content %}
+<h2>Result: {{ quiz.title }}</h2>
+
+<div class="card p-4 mb-4 text-center">
+    <h1 class="display-4">{{ attempt.score }} / {{ attempt.total_questions }}</h1>
+    <p class="lead">{{ attempt.percentage }}%</p>
+</div>
+
+<h4>Review</h4>
+{% for item in detailed %}
+<div class="card mb-3 p-3 {% if item.is_correct %}border-success{% else %}border-danger{% endif %}">
+    <p class="fw-bold">{{ item.question.text }}</p>
+    {% if item.is_correct %}
+        <p class="text-success mb-0">✔ Correct</p>
+    {% else %}
+        <p class="text-danger mb-0">✘ Incorrect. Correct answer: {{ item.correct_choice.text }}</p>
+    {% endif %}
+</div>
+{% endfor %}
+
+<a href="{% url 'home' %}" class="btn btn-outline-dark">Back to Quizzes</a>
+<a href="{% url 'my_attempts' %}" class="btn btn-dark">View All My Attempts</a>
+{% endblock %}
